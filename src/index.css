@@ -3,9 +3,6 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color: #4a1942;
-  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -13,12 +10,27 @@
 }
 
 body {
+  /* Pink theme (default) */
+  --color-page-bg-start: #fce4ec;
+  --color-page-bg-end: #f8bbd9;
+  --color-text-base: #4a1942;
+
   margin: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   min-width: 320px;
   min-height: 100vh;
+
+  color: var(--color-text-base);
+  background: linear-gradient(135deg, var(--color-page-bg-start) 0%, var(--color-page-bg-end) 100%);
+}
+
+/* Monochrome overrides — on the same element that paints the background */
+body.a11y-mode {
+  --color-page-bg-start: #e8e8e8;
+  --color-page-bg-end: #d0d0d0;
+  --color-text-base: #1a1a1a;
 }
 
 #root {
